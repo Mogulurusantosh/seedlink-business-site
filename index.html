@@ -1,0 +1,239 @@
+<!--
+seedlink_website_index.html
+A simple, single-file responsive website for a startup-investor bridge firm.
+Instructions:
+ - Replace placeholder text and images with your content.
+ - Update the contact form 'action' attribute with your Formspree endpoint or backend URL.
+ - To publish: push to GitHub and enable GitHub Pages, or drag the file to Netlify/Vercel for quick hosting.
+ - Logo: replace the "logo" text with an image tag or your SVG.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeedLink — Connecting Fresh Ideas with Investors</title>
+  <meta name="description" content="SeedLink connects early-stage startups with investors and mentors. We help founders refine ideas and get funding." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0f6cff;
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.5}
+    header{background:linear-gradient(90deg,var(--card),#f1f5f9);backdrop-filter: blur(6px);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(15,20,42,0.04)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{font-weight:700;font-size:20px;color:var(--accent)}
+    nav a{margin-left:18px;text-decoration:none;color:inherit;font-weight:500}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:24px;padding:64px 0}
+    .hero-content h1{font-size:34px;margin:0 0 12px}
+    .hero-content p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,20,42,0.06)}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.04)}
+
+    .how{padding:36px 0}
+    .how ol{padding-left:16px}
+
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+    .startup-list,.investor-list{display:flex;flex-direction:column;gap:8px}
+
+    footer{padding:28px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (min-width:880px){
+      .hero{grid-template-columns:1fr 420px}
+      .hero-content h1{font-size:40px}
+    }
+    @media (max-width:880px){
+      .grid-3{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      nav a{display:none}
+    }
+
+    /* simple form styles */
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;font-size:14px}
+    form label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">SeedLink</div>
+        <div style="font-size:13px;color:var(--muted)">Bridge for startups & investors</div>
+      </div>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#startups">For Startups</a>
+        <a href="#investors">For Investors</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Connect bold startup ideas with the right investors</h1>
+        <p>We help early-stage founders polish ideas, create pitch-ready materials, and match them to investors who care. Fast introductions, curated matches, and mentorship.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="location.href='#contact'">Get Introduced</button>
+          <button class="btn btn-ghost" onclick="location.href='#how'">How it works</button>
+        </div>
+
+        <div style="margin-top:20px" class="grid-3">
+          <div class="card"><strong>300+</strong><div style="color:var(--muted)">Startup Assessments</div></div>
+          <div class="card"><strong>120+</strong><div style="color:var(--muted)">Investor Network</div></div>
+          <div class="card"><strong>2 weeks</strong><div style="color:var(--muted)">Avg time to first pitch</div></div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Share your startup</h3>
+          <p style="margin:0 0 14px;color:var(--muted)">Tell us briefly about your idea. Our team will review and reach out with next steps.</p>
+          <form id="quickForm" onsubmit="return quickSubmit(event)">
+            <label for="name">Founder name</label>
+            <input id="name" name="name" required placeholder="Your name">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="name@example.com">
+            <label for="one-line">One-line pitch</label>
+            <input id="one-line" name="pitch" required placeholder="One-sentence description">
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-primary" type="submit">Submit</button>
+              <button class="btn btn-ghost" type="button" onclick="document.getElementById('quickForm').reset()">Reset</button>
+            </div>
+            <div id="qmsg" style="margin-top:12px;color:var(--muted);font-size:13px"></div>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <section id="how" class="how">
+      <h2>How SeedLink works</h2>
+      <ol>
+        <li><strong>Apply:</strong> Founders fill a short application or pitch deck summary.</li>
+        <li><strong>Review:</strong> Our team evaluates product-market fit, team strength, and traction.</li>
+        <li><strong>Match:</strong> Selected startups are introduced to investors and mentors who fit their stage and sector.</li>
+        <li><strong>Support:</strong> We help with follow-ups, due diligence prep, and feedback loops.</li>
+      </ol>
+    </section>
+
+    <section class="features">
+      <div>
+        <h3 id="startups">For startups</h3>
+        <div class="startup-list">
+          <div class="card">Pitch review & deck polishing</div>
+          <div class="card">Intro to targeted investors</div>
+          <div class="card">Mentorship & advisory</div>
+        </div>
+      </div>
+      <div>
+        <h3 id="investors">For investors</h3>
+        <div class="investor-list">
+          <div class="card">Curated deal flow</div>
+          <div class="card">Early access to vetted founders</div>
+          <div class="card">Customized sectors & stage filters</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:28px 0">
+      <h3>Example process</h3>
+      <div class="card">
+        <p style="margin:0;color:var(--muted)">A founder applies → our team reviews → shortlisted founders get a 20-min intro call → if fit, we connect to 3–5 investors and share the pitch pack.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="padding:36px 0">
+      <h2>Contact & Apply</h2>
+      <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div>
+          <h4>Reach out</h4>
+          <p style="color:var(--muted)">Prefer email? Send details to <a href="mailto:hello@seedlink.co.in">hello@seedlink.co.in</a> or use the form.</p>
+
+          <h4 style="margin-top:8px">Address</h4>
+          <p style="margin:0;color:var(--muted)">Bengaluru, India</p>
+
+          <h4 style="margin-top:12px">Investor inquiries</h4>
+          <p style="margin:0;color:var(--muted)">investors@seedlink.co.in</p>
+        </div>
+        <div>
+          <!-- Replace the form action with your Formspree endpoint or your backend URL -->
+          <form id="contactForm" action="https://formspree.io/f/xxxxxxxx" method="POST">
+            <label for="cname">Name</label>
+            <input id="cname" name="name" required>
+            <label for="cemail">Email</label>
+            <input id="cemail" name="email" type="email" required>
+            <label for="role">You are</label>
+            <select id="role" name="role">
+              <option>Founder</option>
+              <option>Investor</option>
+              <option>Mentor / Advisor</option>
+              <option>Other</option>
+            </select>
+            <label for="message">Message / Pitch</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-primary" type="submit">Send</button>
+              <button class="btn btn-ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:24px 0">
+      <h3>Basic FAQ</h3>
+      <div class="card">
+        <strong>How long to get a match?</strong>
+        <p style="margin:8px 0;color:var(--muted)">After review, qualified startups typically get introductions within 7–14 days.</p>
+        <strong>What sectors do you accept?</strong>
+        <p style="margin:8px 0;color:var(--muted)">We accept tech-enabled consumer, SaaS, deep-tech, healthtech, and fintech at early stages.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="font-weight:600">SeedLink</div>
+      <div style="color:var(--muted);font-size:13px">© <span id="year"></span> SeedLink. Connecting founders & investors.</div>
+      <div style="color:var(--muted);font-size:13px">Follow us: <a href="#">LinkedIn</a> • <a href="#">Twitter</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function quickSubmit(e){
+      e.preventDefault();
+      document.getElementById('qmsg').textContent = 'Thanks! We received your pitch. We will review and reach out within a few days.';
+      // In a real site: send data to your backend via fetch() here.
+      document.getElementById('quickForm').reset();
+      return false;
+    }
+
+    // Optional: intercept contact form to show friendly message (if using Formspree, the browser will handle submit)
+    document.getElementById('contactForm').addEventListener('submit', function(){
+      setTimeout(()=>{alert('Thanks — your message was sent. We will respond soon.');}, 400);
+    });
+  </script>
+</body>
+</html>
